@@ -1,184 +1,85 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flashcards de Física</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 20px;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 440px;
-      text-align: center;
-    }
-
-    .contador {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      margin-bottom: 12px;
-    }
-
-    .cena {
-      perspective: 1000px;
-      height: 360px;
-      cursor: pointer;
-    }
-
-    .card {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.6s ease;
-    }
-
-    .card.virado {
-      transform: rotateY(180deg);
-    }
-
-    .face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .face.verso {
-      transform: rotateY(180deg);
-      background: #172554;
-      border-color: #2563eb;
-    }
-
-    .face img {
-      width: 100%;
-      max-height: 170px;
-      object-fit: cover;
-      border-radius: 10px;
-      background: #0f172a;
-    }
-
-    .pergunta {
-      font-size: 1.05rem;
-      font-weight: 600;
-      line-height: 1.4;
-      margin: 0;
-    }
-
-    .resposta {
-      font-size: 0.98rem;
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .dica {
-      font-size: 0.78rem;
-      color: #94a3b8;
-    }
-
-    .controles {
-      margin-top: 18px;
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    button {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      background: #3b82f6;
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    button:hover {
-      background: #2563eb;
-    }
-
-    button.secundario {
-      background: #334155;
-    }
-
-    button.secundario:hover {
-      background: #475569;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards de Física com Imagens</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
-    <div class="contador" id="contador">Card 1 de 3</div>
 
-    <div class="cena" id="cena" title="Clique para virar o card">
-      <div class="card" id="card">
-        <div class="face frente">
-          <img id="imagem-frente" src="" alt="" />
-          <p class="pergunta" id="pergunta"></p>
-          <span class="dica">Clique no card para ver a resposta</span>
+  <main class="grid-flashcards">
+
+    <!-- Flashcard 1: Mecânica -->
+    <div class="flashcard" tabindex="0">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <span class="tag">Física • Mecânica</span>
+          <img src="https://static.todamateria.com.br/upload/pe/nd/pendulosimples-0-cke.jpg" alt="Esquema de um pêndulo simples oscilando">
+          <h2>Como varia a energia em um pêndulo simples?</h2>
+          <p class="dica">Passe o mouse ou toque para virar</p>
         </div>
-        <div class="face verso">
-          <p class="resposta" id="resposta"></p>
-          <span class="dica">Clique novamente para voltar à pergunta</span>
+        <div class="flashcard-back">
+          <span class="tag">Conservação da Energia</span>
+          <div class="formula">E<sub>m</sub> = E<sub>c</sub> + E<sub>p</sub></div>
+          <p>
+            Sem atrito, a <strong>energia mecânica (E<sub>m</sub>)</strong> se mantém constante:
+            máxima potencial nas extremidades e máxima cinética no ponto mais baixo.
+          </p>
+          <div class="exemplo">
+            <strong>Período (pequenos ângulos):</strong> T = 2π · √(L / g)
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="controles">
-      <button class="secundario" id="btn-anterior">Anterior</button>
-      <button id="btn-virar">Virar</button>
-      <button class="secundario" id="btn-proximo">Próximo</button>
+    <!-- Flashcard 2: Óptica -->
+    <div class="flashcard" tabindex="0">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <span class="tag">Física • Óptica</span>
+          <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTiJ6LOIsm9ZF5mOm437OmbNhkBgtbMWkgD5H-LZhe5--OAiW6mLVQXBVJfwtn-XJKPVAstNv3OR3GRBCY" alt="Luz branca separada em cores por um prisma óptico">
+          <h2>Por que a luz branca se separa em cores no prisma?</h2>
+          <p class="dica">Passe o mouse ou toque para virar</p>
+        </div>
+        <div class="flashcard-back">
+          <span class="tag">Refração e Dispersão</span>
+          <div class="formula">n = c / v</div>
+          <p>
+            Cada cor possui frequência e comprimento de onda próprios, sofrendo desvios
+            diferentes ao mudar de meio (<strong>índice de refração n</strong>).
+          </p>
+          <div class="exemplo">
+            <strong>Ordem no espectro:</strong> Vermelho desvia menos; violeta desvia mais
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <script>
-    const flashcards = [
-      {
-        pergunta: "Segunda Lei de Newton: como força, massa e aceleração se relacionam?",
-        resposta: "A força resultante é igual ao produto da massa pela aceleração (F = m · a). Quanto maior a massa para uma mesma força, menor a aceleração.",
-        imagem: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/GodfreyKneller-IsaacNewton-1689.jpg/320px-GodfreyKneller-IsaacNewton-1689.jpg",
-        alt: "Retrato de Isaac Newton"
-      },
-      {
-        pergunta: "Refração da luz: o que muda quando a luz passa do ar para a água?",
-        resposta: "A velocidade de propagação e o comprimento de onda da luz diminuem, provocando desvio angular (Lei de Snell), enquanto a frequência permanece constante.",
-        imagem: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Refraction_photo.jpg/320px-Refraction_photo.jpg",
-        alt: "Exemplo visual de refração da luz"
-      },
-      {
-        pergunta: "Efeito Doppler: o que ocorre com a frequência percebida quando uma fonte sonora se aproxima?",
-        resposta: "As frentes de onda se comprimem à frente da fonte, fazendo o observador perceber uma frequência maior (som mais agudo).",
-        imagem: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Doppler_effect_diagrammatic.svg/320px-Doppler_effect_diagrammatic.svg.png",
-        alt: "Diagrama do efeito Doppler"
-      }
-    ];
+    <!-- Flashcard 3: Eletrodinâmica -->
+    <div class="flashcard" tabindex="0">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <span class="tag">Física • Eletrodinâmica</span>
+          <img src="https://static.mundoeducacao.uol.com.br/mundoeducacao/2025/04/1-representacao-de-um-circuito-eletrico-composto-por-uma-lampada-uma-pilha-e-um-interruptor-conectados-por-um-cabo.jpg" alt="Circuito elétrico fechado com bateria, lâmpada e interruptor">
+          <h2>O que relaciona tensão, corrente e resistência?</h2>
+          <p class="dica">Passe o mouse ou toque para virar</p>
+        </div>
+        <div class="flashcard-back">
+          <span class="tag">1ª Lei de Ohm</span>
+          <div class="formula">U = R · i</div>
+          <p>
+            Em um condutor ôhmico, a <strong>tensão (U)</strong> é diretamente proporcional
+            à <strong>corrente elétrica (i)</strong>, com constante igual à <strong>resistência (R)</strong>.
+          </p>
+          <div class="exemplo">
+            <strong>Unidades no SI:</strong> Volt (V) = Ohm (Ω) · Ampère (A)
+          </div>
+        </div>
+      </div>
+    </div>
 
-    let indiceAtual = 0;
-    let estaVirado = false;
+  </main>
 
-    const cardEl = document.getElementById("card");
-    const cenaEl = document.getElementById("cena");
-    const contadorEl = document.getElementById("contador");
+</body>
+</html>
