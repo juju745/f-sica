@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards de Física</title>
+    <style>
+        /* ==========================================================================
+           RESET E CONFIGURAÇÕES GERAIS
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0d12;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container que alinha os 3 cards na horizontal */
+        .card-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; /* Permite quebrar linha em telas pequenas (responsivo) */
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           ESTRUTURA 3D DO FLASHCARD (FLIP EFFECT)
+           ========================================================================== */
+        .flashcard {
+            background-color: transparent;
+            width: 300px;
+            height: 420px;
+            perspective: 1000px; /* Ativa a perspectiva 3D necessária para o giro */
+        }
+
+        /* O elemento interno que realiza a rotação */
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+        }
+
+        /* Efeito de virar ao passar o mouse */
+        .flashcard:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Configurações compartilhadas para a Frente e Verso */
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Suporte para Safari */
+            backface-visibility: hidden;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ==========================================================================
+           LADO DA FRENTE (IMAGE & TITLE)
+           ========================================================================== */
+        .card-front {
+            background-color: #171b24;
+        }
+
+        /* Espaço reservado para a foto de fundo */
+        .card-image {
+            width: 100%;
+            height: 65%;
+            background-color: #232936;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #7c859e;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 16px;
+            text-align: center;
+        }
+
+        /* Título na parte inferior da frente */
+        .card-title {
+            height: 35%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* ==========================================================================
+           LADO DE TRÁS (HISTÓRIA/TEXTO)
+           ========================================================================== */
+        .card-back {
+            background-color: #12151c;
+            transform: rotateY(180deg); /* Mantém o verso invertido por padrão */
+            padding: 25px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-back h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.15);
+            padding-bottom: 5px;
+            width: 100%;
+            letter-spacing: 1px;
+        }
+
+        .card-back p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #d4d7e0;
+            text-align: justify;
+        }
+
+        /* ==========================================================================
+           CUSTOMIZAÇÃO DE CORES E AURAS (BRILHO PERSONALIZADO)
+           ========================================================================== */
+
+        /* 1. Óptica Geométrica - Aura Âmbar / Dourada */
+        .optica .card-inner {
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+        }
+        .optica:hover .card-inner {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.8), 0 0 15px rgba(245, 158, 11, 0.4);
+        }
+        .optica .card-title, .optica .card-back h3 {
+            color: #fbbf24;
+        }
+
+        /* 2. Ondulatória - Aura Verde Esmeralda */
+        .ondulatoria .card-inner {
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+        }
+        .ondulatoria:hover .card-inner {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.8), 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        .ondulatoria .card-title, .ondulatoria .card-back h3 {
+            color: #34d399;
+        }
+
+        /* 3. Física Moderna - Aura Magenta / Rosa Neon */
+        .moderna .card-inner {
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.2);
+        }
+        .moderna:hover .card-inner {
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.8), 0 0 15px rgba(236, 72, 153, 0.4);
+        }
+        .moderna .card-title, .moderna .card-back h3 {
+            color: #f472b6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <!-- Card 1: Óptica Geométrica -->
+        <div class="flashcard optica">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-image">Espaço para imagem de reflexão, refração e lentes</div>
+                    <div class="card-title">Óptica Geométrica</div>
+                </div>
+                <div class="card-back">
+                    <h3>Óptica Geométrica</h3>
+                    <p>Trata a propagação da luz por meio de raios luminosos em meios homogêneos e transparentes. Explica fenômenos como reflexão em espelhos, refração em prismas e lentes, formação de imagens e funcionamento de instrumentos ópticos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Ondulatória -->
+        <div class="flashcard ondulatoria">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-image">Espaço para imagem de ondas, frequência e interferência</div>
+                    <div class="card-title">Ondulatória</div>
+                </div>
+                <div class="card-back">
+                    <h3>Ondulatória</h3>
+                    <p>Investiga a propagação de perturbações e energia sem transporte de matéria. Envolve grandezas como amplitude, frequência, período e comprimento de onda, além de fenômenos como reflexão, refração, difração, interferência e efeito Doppler.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Física Moderna -->
+        <div class="flashcard moderna">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="card-image">Espaço para imagem de fótons, átomos e relatividade</div>
+                    <div class="card-title">Física Moderna</div>
+                </div>
+                <div class="card-back">
+                    <h3>Física Moderna</h3>
+                    <p>Reúne os avanços do século XX que superaram os limites da física clássica em altas velocidades e escalas subatômicas. Abrange a relatividade restrita, a quantização da energia, o efeito fotoelétrico, modelos atômicos e princípios quânticos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
